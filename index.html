@@ -517,7 +517,7 @@ header.main .wrap{padding-left:12px;padding-right:12px}
 </div>
 </div>
 <form class="quote" id="quoteForm">
-<label><span data-fr="Nom / Entreprise" data-en="Name / Company">Nom / Entreprise</span><input required id="qName" placeholder="Ex. Fondation — Gala annuel" data-frph="Ex. Fondation — Gala annuel" data-enph="E.g. Foundation — Annual gala"/></label>
+<label><span data-fr="Nom" data-en="Name">Nom</span><input required id="qName" placeholder="Ex. Fondation — Gala annuel" data-frph="Ex. Fondation — Gala annuel" data-enph="E.g. Foundation — Annual gala"/></label>
 <label><span data-fr="Courriel" data-en="Email">Courriel</span><input type="email" id="qEmail" placeholder="vous@entreprise.ca" data-frph="vous@entreprise.ca" data-enph="you@company.com"/></label>
 <label><span data-fr="Date de l'événement" data-en="Event date">Date de l'événement</span><input type="date" id="qDate"/></label>
 <label><span data-fr="Lieu / Ville" data-en="Venue / City">Lieu / Ville</span><input id="qVenue" placeholder="Ex. Hôtel, Montréal" data-frph="Ex. Hôtel, Montréal" data-enph="E.g. Hotel, Montréal"/></label>
@@ -861,7 +861,7 @@ function grabCartForm(){
   var f=document.querySelector('input[name="c_fulfill"]:checked');if(f){CINFO.fulfill=f.value}
 }
 function setFulfill(v){grabCartForm();CINFO.fulfill=v;renderCart()}
-var GOOGLE_MAPS_API_KEY='AIzaSyDHbnlN3qxhBDABBm3gtPS1uGphOC75Tb4';
+var GOOGLE_MAPS_API_KEY='AIzaSyDIYY1DUxasRdIYmRhpYoFDMD9LzX9eIm0';
 /* Delivery address suggestions — Places API (New).
    The legacy google.maps.places.Autocomplete widget is not available to recent
    Google Cloud projects (Places API (New) only) and rendered broken grey "!"
@@ -1044,10 +1044,10 @@ function renderCart(){
   +'<label class="fulfill-opt"><input type="radio" name="c_fulfill" value="delivery"'+(isDel?' checked':'')+' onchange="setFulfill(\'delivery\')"/><span><b>'+(fr?'Livraison':'Delivery')+'</b><small>'+(fr?'On livre à votre lieu.':'We deliver to your venue.')+'</small></span></label>'
   +'<label class="fulfill-opt"><input type="radio" name="c_fulfill" value="pickup"'+(!isDel?' checked':'')+' onchange="setFulfill(\'pickup\')"/><span><b>'+(fr?'Ramassage en magasin':'In-store pickup')+'</b><small>'+(fr?'2069 av. Chartier, Dorval.':'2069 Chartier Ave, Dorval.')+'</small></span></label>'
   +'</div><p class="fulfill-note">'+(fr?'Frais de livraison non inclus dans le devis estimé.':'Delivery fees are not included in the estimated quote.')+'</p></div>'
-  +(isDel?'<div class="cart-form"><label>'+(fr?'Adresse de livraison':'Delivery address')+'<span class="addr-wrap"><input id="c_address" value="'+escH(CINFO.address)+'" placeholder="'+(fr?'Commencez à taper votre adresse…':'Start typing your address…')+'" autocomplete="street-address" role="combobox" aria-expanded="false" aria-controls="addrSuggest" aria-autocomplete="list"/><span id="addrSuggest"></span></span></label><p class="addr-hint">'+(fr?'Tapez le numéro et la rue : les adresses Google apparaissent dessous — ou écrivez l\u2019adresse au complet, elle partira avec votre soumission.':'Type the street number and name: Google addresses appear below — or type the full address, it will be sent with your quote request.')+'</p></div>':'')
+  +(isDel?'<div class="cart-form"><label>'+(fr?'Adresse de livraison':'Delivery address')+'<span class="addr-wrap"><input id="c_address" value="'+escH(CINFO.address)+'" placeholder="'+(fr?'Commencez à taper votre adresse…':'Start typing your address…')+'" autocomplete="street-address" role="combobox" aria-expanded="false" aria-controls="addrSuggest" aria-autocomplete="list"/><span id="addrSuggest"></span></span></label></div>':'')
   +'<h4 style="font-family:Archivo,sans-serif;font-size:18px;margin:14px 0 2px">'+(fr?'Vos coordonnées':'Your details')+'</h4>'
   +'<div class="cart-form">'
-  +'<label>'+(fr?'Nom / Entreprise *':'Name / Company *')+'<input id="c_name" value="'+escH(CINFO.name)+'" placeholder="Ex. Fondation — Gala annuel"/></label>'
+  +'<label>'+(fr?'Nom *':'Name *')+'<input id="c_name" value="'+escH(CINFO.name)+'" placeholder="Ex. Fondation — Gala annuel"/></label>'
   +'<label>'+(fr?'Courriel *':'Email *')+'<input type="email" id="c_email" value="'+escH(CINFO.email)+'" placeholder="vous@entreprise.ca"/></label>'
   +'<label>'+(fr?'Téléphone *':'Phone *')+'<input type="tel" id="c_phone" value="'+escH(CINFO.phone)+'" placeholder="514-000-0000"/></label>'
   +(isDel?'<label>'+(fr?'Lieu de l\u2019événement':'Event venue / city')+'<input id="c_venue" value="'+escH(CINFO.venue)+'" placeholder="Ex. Hôtel, Montréal"/></label>':'')
